@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфигуратор пластиковых окон</title>
+    <style>
+        /* ИНТЕГРИРОВАННЫЕ СТИЛИ */
+        :root {
+            --bg-main: #f4f1ea; /* Кремовый фон как на референсе */
+            --panel-bg: #ffffff;
+            --accent-green: #2d5a27;
+            --text-dark: #333333;
+            --border-light: #e0dcd5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            background: var(--panel-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            max-width: 1100px;
+            width: 95%;
+        }
+
+        /* Верхняя панель выбора типа окна */
+        .type-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .type-btn {
+            border: 1px solid var(--border-light);
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 60px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .type-btn.active {
+            border-color: var(--accent-green);
+            background: #f0f7f0;
+            box-shadow: 0 0 0 1px var(--accent-green);
+        }
+
+        .type-btn img {
+            width: 40px;
+            height: auto;
+        }
+
+        /* Основная сетка контента */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Зона просмотра (Preview) */
+        .preview-box {
+            background: #1a1510; /* Темный фон для контраста */
+            border-radius: 15px;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        #window-visual {
+            max-width: 100%;
+            height: auto;
+            transition: filter 0.3s ease;
+        }
+
+        /* Панель настроек (Controls) */
+        .settings-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .setting-item {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+        }
+
+        .setting-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: #fafafa;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Переключатели */
+        .switch-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        /* Кнопка возврата */
+        .back-btn {
+            margin-top: 20px;
+            padding: 12px;
+            background: none;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            cursor: pointer;
+            color: #888;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="setting-label">Укажите конфигурацию</div>
+    <div class="type-selector" id="type-list">
+        <button class="type-btn active" onclick="setWindowType(this)">[X|X|X]</button>
+        <button class="type-btn" onclick="setWindowType(this)">[X|X]</button>
+        <button class="type-btn" onclick="setWindowType(this)">[X]</button>
+    </div>
+
+    <div class="content-grid">
+        <div class="preview-box">
+            <img id="window-visual" src="https://via.placeholder.com/500x400/3e2723/ffffff?text=Шоколадный+профиль" alt="Окно">
+        </div>
+
+        <div class="settings-panel">
+            <div class="setting-item">
+                <span class="setting-label">Выберите цвет профиля</span>
+                <select id="profile-color" onchange="updateWindow()">
+                    <option value="brown">Шоколадно-коричневый</option>
+                    <option value="white">Белый классический</option>
+                    <option value="grey">Антрацит</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <span class="setting-label">Выберите цвет откосов</span>
+                <select onchange="updateWindow()">
+                    <option>Белый</option>
+                    <option>Светлый дуб</option>
+                </select>
+            </div>
+
+            <div class="switch-item">
+                <span>Глянцевый подоконник</span>
+                <input type="checkbox" onchange="updateWindow()">
+            </div>
+
+            <div class="switch-item">
+                <span>Скрытые петли</span>
+                <input type="checkbox" onchange="updateWindow()">
+            </div>
+
+            <button class="back-btn" onclick="window.location.href='https://zerosalex.github.io/index.html/'">
+                ← Назад в портфолио
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ИНТЕГРИРОВАННАЯ ЛОГИКА */
+    function setWindowType(btn) {
+        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateWindow();
+    }
+
+    function updateWindow() {
+        const color = document.getElementById('profile-color').value;
+        const visual = document.getElementById('window-visual');
+        
+        // Имитируем смену картинки через фильтры или новые URL
+        if(color === 'white') {
+            visual.src = "https://via.placeholder.com/500x400/f5f5f5/000000?text=Белый+профиль";
+        } else if(color === 'grey') {
+            visual.src = "https://via.placeholder.com/500x400/455a64/ffffff?text=Антрацит";
+        } else {
+            visual.src = "https://via.placeholder.com/500x400/3e2723/ffffff?text=Шоколадный+профиль";
+        }
+    }
+</script>
+
+</body>
+</html>
